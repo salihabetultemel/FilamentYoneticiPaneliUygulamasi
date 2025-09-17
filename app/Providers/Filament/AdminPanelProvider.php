@@ -18,6 +18,9 @@ use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
+use App\Filament\Widgets\DashboardStats;
+use App\Filament\Widgets\RecentProductsChart;
+use App\Filament\Widgets\TopProductsTable;
 
 class AdminPanelProvider extends PanelProvider
 {
@@ -54,6 +57,13 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->authMiddleware([
                 Authenticate::class,
-            ]);
+            ])
+                ->widgets([
+        DashboardStats::class,
+        RecentProductsChart::class,
+        TopProductsTable::class,
+    ]);
+
+            
     }
 }
