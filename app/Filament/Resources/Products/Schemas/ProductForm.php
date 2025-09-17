@@ -15,6 +15,8 @@ class ProductForm
             Forms\Components\TextInput::make('name')
                 ->label('Name')
                 ->required()
+                ->maxLength(255)
+                ->unique(ignoreRecord: true)
                 ->live(onBlur: true)
                 ->afterStateUpdated(function ($state, callable $set) {
                     if (filled($state)) {
@@ -27,6 +29,7 @@ class ProductForm
             Forms\Components\TextInput::make('slug')
                 ->label('Slug')
                 ->required()
+                ->maxLength(255)
                 ->unique(ignoreRecord: true),
 
             // Açıklama (opsiyonel)
@@ -39,7 +42,9 @@ class ProductForm
             Forms\Components\TextInput::make('price')
                 ->label('Price')
                 ->numeric()
+                ->minValue(0)
                 ->rule('gte:0')     // 0 veya üstü
+                ->step('0.01')  // 2 ondalık
                 ->suffix('₺')       // görsel TL
                 ->required(),
 
@@ -48,6 +53,7 @@ class ProductForm
                 ->label('Stock')
                 ->numeric()
                 ->rule('integer')
+                ->minValue(0)
                 ->rule('gte:0')
                 ->required(),
 
