@@ -1,7 +1,10 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Frontend\HomeController;
+use App\Http\Controllers\Frontend\CategoryController;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+// Anasayfa
+Route::get('/', [HomeController::class, 'index'])->name('home');
+
+// Kategori sayfası
+Route::get('/categories/{slug}', [CategoryController::class, 'show'])->name('categories.show');
